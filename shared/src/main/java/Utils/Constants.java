@@ -51,6 +51,25 @@ public final class Constants {
         public static final int MaxBalls = 4;
     }
 
+    public static final class Turret
+    {
+        public static final double kP = 0.0;
+        public static final double kI = 0.0;
+        public static final double kD = 0.0;
+
+        // Feedforward
+        public static final double kS = 0.0;
+        public static final double kV = 0.0;
+        public static final double kA = 0.0;
+        public static final double kG = 0.0;
+        public static final double iLimit = 0;
+
+        public static final double MAX_POWER = 0.5;
+
+
+    }
+
+
 
 
 
