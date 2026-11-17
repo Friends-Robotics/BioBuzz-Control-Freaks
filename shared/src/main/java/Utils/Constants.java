@@ -1,12 +1,10 @@
 package Utils;
 
+import java.awt.Point;
+
 public final class Constants {
 
     // SHOOTER
-    private Constants() {
-
-    }
-
     public static final class Shooter {
 
         public static final double MAX_POWER = 1.0;

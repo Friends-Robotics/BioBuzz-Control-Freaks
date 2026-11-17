@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.friends.Controllers;
 
+import com.pedropathing.math.Pose;
+
 import Utils.Constants;
 
 public class TurretController {
@@ -25,11 +27,23 @@ public class TurretController {
                 Constants.Turret.MAX_POWER
         );
     }
+    //Calculate targetencoderPos based on odometry
 
     public double Update(double targetEncoderPos , double currentEncoderPos){
         output = pidf.calculate(targetEncoderPos, currentEncoderPos);
         return output;
     }
+
+    public boolean FindGoalForTrack(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
+    {
+
+    }
+
+    public double CalulateAngle(Pose robotPose, boolean IsSouth)
+    {
+        //Change goal tracking based on closest goal
+    }
+
 
 
 
