@@ -27,21 +27,39 @@ public class TurretController {
                 Constants.Turret.MAX_POWER
         );
     }
-    //Calculate targetencoderPos based on odometry
 
-    public double Update(double targetEncoderPos , double currentEncoderPos){
-        output = pidf.calculate(targetEncoderPos, currentEncoderPos);
+    public double Update(double currentEncoderPos, Pose robotPose , Pose SouthGoal, Pose NorthGoal){
+        output = pidf.calculate(GetTargetEncoderPos(robotPose, SouthGoal, NorthGoal), currentEncoderPos);
         return output;
     }
 
-    /*public boolean FindGoalForTrack(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
+    public boolean IsSouthClose(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
     {
-        return
+        double distFromNorth = NorthGoal.distance(robotPose);
+        double distFromSouth = SouthGoal.distance(robotPose);
+
+        return distFromNorth > distFromSouth;
     }
 
-    public double CalulateAngle(Pose robotPose, boolean IsSouth)
+    public double CalcAngle(Pose robotPose, Pose SouthGoal, Pose NorthGoal) {
+        if (IsSouthClose(robotPose, SouthGoal, NorthGoal)) {
+            double diffY = Math.abs(SouthGoal.y() - robotPose.y());
+            double diffX = Math.abs(SouthGoal.x() - robotPose.x());
+
+            return Math.atan2(diffY, diffX);
+        } else {
+            double diffY = Math.abs(NorthGoal.y() - robotPose.y());
+            double diffX = Math.abs(NorthGoal.x() - robotPose.x());
+
+            return Math.atan2(diffY, diffX);
+        }
+    }
+
+    public double GetTargetEncoderPos(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
     {
-        //Change goal tracking based on closest goal
-    }*/
+        double angle = CalcAngle(robotPose, SouthGoal, NorthGoal);
+        return Constants.Turret.TICKS_PER_CIRCLE / (360 / angle);
+    }
+
 
 }

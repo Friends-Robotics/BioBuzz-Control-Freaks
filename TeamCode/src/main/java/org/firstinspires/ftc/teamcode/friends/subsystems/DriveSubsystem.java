@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.friends.subsystems;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -40,7 +41,7 @@ public class DriveSubsystem implements Subsystem{
         BLM.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         BLM.setDirection(DcMotorSimple.Direction.REVERSE);
     }
-    public void drive( double drive, double strafe, double rotate)
+    public void drive(double drive, double strafe, double rotate)
     {
         drive = Math.abs(drive) < DEADBAND ? 0 : drive;
         strafe = Math.abs(strafe) < DEADBAND ? 0 : strafe;
@@ -70,6 +71,13 @@ public class DriveSubsystem implements Subsystem{
         FRM.setPower(lastFR);
         BRM.setPower(lastBR);
     }
+
+    //This a test to see if we can use the pedrodrive making odometry within tele easier
+    public void FollowerDrive(Follower follower, double drive, double strafe, double turn)
+    {
+        follower.manual(drive,strafe,turn);
+    }
+
 
     public void stop() {
         FLM.setPower(0);
