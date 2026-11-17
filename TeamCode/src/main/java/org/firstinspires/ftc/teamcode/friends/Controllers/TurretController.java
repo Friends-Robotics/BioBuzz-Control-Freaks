@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.friends.Controllers;
 
 import com.pedropathing.math.Pose;
@@ -6,11 +7,12 @@ import Utils.Constants;
 
 public class TurretController {
 
-    PIDF pidf;
+    private final PIDF pidf;
 
     public double output;
-    public TurretController()
-    {
+
+    public TurretController() {
+
         pidf = new PIDF(
                 Constants.Turret.kP,
                 Constants.Turret.kI,
@@ -23,43 +25,107 @@ public class TurretController {
         );
 
         pidf.setOutputBounds(
-                0,
+                -Constants.Turret.MAX_POWER,
                 Constants.Turret.MAX_POWER
         );
     }
 
-    public double Update(double currentEncoderPos, Pose robotPose , Pose SouthGoal, Pose NorthGoal){
-        output = pidf.calculate(GetTargetEncoderPos(robotPose, SouthGoal, NorthGoal), currentEncoderPos);
+    // Main controller update
+    public double Update(
+            double currentEncoderPos,
+            Pose robotPose,
+            Pose SouthGoal,
+            Pose NorthGoal
+    ) {
+
+        double targetAngle = GetTargetAngle(
+                robotPose,
+                SouthGoal,
+                NorthGoal
+        );
+
+
+        double currentAngle =
+                currentEncoderPos *
+                        (2 * Math.PI / Constants.Turret.TICKS_PER_CIRCLE);
+
+
+        double error = AngleDifference(
+                targetAngle,
+                currentAngle
+        );
+
+
+        output = pidf.calculate(error, 0);
+
         return output;
     }
 
-    public boolean IsSouthClose(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
-    {
+
+    public boolean IsSouthClose(
+            Pose robotPose,
+            Pose SouthGoal,
+            Pose NorthGoal
+    ) {
+
         double distFromNorth = NorthGoal.distance(robotPose);
         double distFromSouth = SouthGoal.distance(robotPose);
 
-        return distFromNorth > distFromSouth;
+        return distFromSouth < distFromNorth;
     }
 
-    public double CalcAngle(Pose robotPose, Pose SouthGoal, Pose NorthGoal) {
-        if (IsSouthClose(robotPose, SouthGoal, NorthGoal)) {
-            double diffY = Math.abs(SouthGoal.y() - robotPose.y());
-            double diffX = Math.abs(SouthGoal.x() - robotPose.x());
+    public double CalcAngle(
+            Pose robotPose,
+            Pose SouthGoal,
+            Pose NorthGoal
+    ) {
 
-            return Math.atan2(diffY, diffX);
-        } else {
-            double diffY = Math.abs(NorthGoal.y() - robotPose.y());
-            double diffX = Math.abs(NorthGoal.x() - robotPose.x());
+        Pose target = IsSouthClose(
+                robotPose,
+                SouthGoal,
+                NorthGoal
+        ) ? SouthGoal : NorthGoal;
 
-            return Math.atan2(diffY, diffX);
-        }
+        double diffY = target.y() - robotPose.y();
+        double diffX = target.x() - robotPose.x();
+
+        return Math.atan2(diffY, diffX);
     }
 
-    public double GetTargetEncoderPos(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
-    {
-        double angle = CalcAngle(robotPose, SouthGoal, NorthGoal);
-        return Constants.Turret.TICKS_PER_CIRCLE / (360 / angle);
+    public double GetTargetAngle(
+            Pose robotPose,
+            Pose SouthGoal,
+            Pose NorthGoal
+    ) {
+
+        double fieldAngle = CalcAngle(
+                robotPose,
+                SouthGoal,
+                NorthGoal
+        );
+
+        double turretAngle = fieldAngle - robotPose.heading();
+
+        return NormaliseAngle(turretAngle);
+    }
+
+    public double AngleDifference(
+            double target,
+            double current
+    ) {
+
+        return Math.atan2(
+                Math.sin(target - current),
+                Math.cos(target - current)
+        );
     }
 
 
+    public double NormaliseAngle(double angle) {
+
+        return Math.atan2(
+                Math.sin(angle),
+                Math.cos(angle)
+        );
+    }
 }

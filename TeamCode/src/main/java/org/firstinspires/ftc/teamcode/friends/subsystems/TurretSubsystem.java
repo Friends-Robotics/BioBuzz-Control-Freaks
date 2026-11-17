@@ -18,9 +18,8 @@ public class TurretSubsystem implements Subsystem {
         encoder = hardwareMap.get(DcMotorEx.class, "turretEncoder");
     }
 
-    public void ManualTurret(double power)
-    {
-        Range.clip(power, 0.1, 0.5);
+    public void ManualTurret(double power) {
+        power = Range.clip(power, -1.0, 1.0);
         turretServo.setPower(power);
     }
 
