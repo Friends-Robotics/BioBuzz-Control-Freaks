@@ -34,17 +34,14 @@ public class TurretController {
         return output;
     }
 
-    public boolean FindGoalForTrack(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
+    /*public boolean FindGoalForTrack(Pose robotPose, Pose SouthGoal, Pose NorthGoal)
     {
-
+        return
     }
 
     public double CalulateAngle(Pose robotPose, boolean IsSouth)
     {
         //Change goal tracking based on closest goal
-    }
-
-
-
+    }*/
 
 }
