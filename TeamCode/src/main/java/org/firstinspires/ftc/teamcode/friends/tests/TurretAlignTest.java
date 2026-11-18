@@ -1,0 +1,71 @@
+package org.firstinspires.ftc.teamcode.friends.tests;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.friends.Controllers.PIDF;
+import org.firstinspires.ftc.teamcode.friends.Controllers.TurretController;
+import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
+
+import Utils.Constants;
+
+@TeleOp
+public class TurretAlignTest extends OpMode {
+
+    double targetAngle = Math.toRadians(90);
+    TurretSubsystem turret;
+    TurretController controller;
+
+    boolean lastA = false;
+    boolean lastY = false;
+    double error;
+    double output;
+    @Override
+    public void init()
+    {
+        turret = new TurretSubsystem(hardwareMap);
+        controller = new TurretController();
+    }
+
+    @Override
+    public void loop()
+    {
+        if (gamepad1.a && !lastA) {
+            targetAngle += Math.toRadians(10);
+            targetAngle = controller.NormaliseAngle(targetAngle);
+        }
+
+        if (gamepad1.y && !lastY) {
+            targetAngle -= Math.toRadians(10);
+            targetAngle = controller.NormaliseAngle(targetAngle);
+        }
+
+        if (gamepad1.b) {
+            turret.SetPower(0);
+            return;
+        }
+
+        lastA = gamepad1.a;
+        lastY = gamepad1.y;
+
+        double currentAngle = controller.GetTurretAngle(turret.GetPos());
+
+        error = controller.AngleDifference(targetAngle, currentAngle);
+
+        output = controller.Calculate(error);
+        turret.SetPower(output);
+        Tele();
+    }
+
+    public void Tele()
+    {
+        telemetry.addData("Encoder Ticks", turret.GetPos());
+        telemetry.addData("Turret Angle", controller.GetTurretAngle(turret.GetPos()));
+        telemetry.addData("Target Angle", Math.toDegrees(targetAngle));
+        telemetry.addData("Error", Math.toDegrees(error));
+        telemetry.addData("Output", output);
+        telemetry.update();
+    }
+
+
+}

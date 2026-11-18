@@ -44,11 +44,7 @@ public class TurretController {
                 NorthGoal
         );
 
-
         double currentAngle = GetTurretAngle(encoderTicks);
-
-        //Sets the angle to be within 360 degrees
-        currentAngle = NormaliseAngle(currentAngle);
 
         double error = AngleDifference(
                 targetAngle,
@@ -65,8 +61,10 @@ public class TurretController {
     }
 
     public double GetTurretAngle(double encoderTicks) {
-        return encoderTicks * (2 * Math.PI /
+        double angle = encoderTicks * (2 * Math.PI /
                 Constants.Turret.TICKS_PER_CIRCLE);
+
+        return NormaliseAngle(angle);
     }
 
     public boolean IsSouthClose(
