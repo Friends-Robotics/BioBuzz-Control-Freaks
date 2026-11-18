@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.friends.tests;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -8,12 +9,14 @@ import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
 @TeleOp
 public class TurretMoveTest extends OpMode {
 
-    TurretSubsystem turret;
+    private TurretSubsystem turret;
 
     @Override
     public void init() {
         turret = new TurretSubsystem(hardwareMap);
-        telemetry.addLine("WARNING -- Make sure the the turret is facing directly forward");
+
+        telemetry.addLine("WARNING: Make sure turret is facing directly forward");
+        telemetry.update();
     }
 
     @Override
@@ -25,5 +28,12 @@ public class TurretMoveTest extends OpMode {
     public void Telemetry() {
         telemetry.addData("Encoder Pos", turret.GetPos());
         telemetry.addData("Power", turret.GetPower());
+
+        telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        turret.SetPower(0);
     }
 }

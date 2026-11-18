@@ -32,7 +32,7 @@ public class TurretController {
 
     // Main controller update
     public double Update(
-            double currentEncoderPos,
+            double encoderTicks,
             Pose robotPose,
             Pose SouthGoal,
             Pose NorthGoal
@@ -45,22 +45,29 @@ public class TurretController {
         );
 
 
-        double currentAngle =
-                currentEncoderPos *
-                        (2 * Math.PI / Constants.Turret.TICKS_PER_CIRCLE);
+        double currentAngle = GetTurretAngle(encoderTicks);
 
+        //Sets the angle to be within 360 degrees
+        currentAngle = NormaliseAngle(currentAngle);
 
         double error = AngleDifference(
                 targetAngle,
                 currentAngle
         );
 
-
         output = pidf.calculate(error, 0);
 
         return output;
     }
 
+    public double Calculate(double error) {
+        return pidf.calculate(error, 0);
+    }
+
+    public double GetTurretAngle(double encoderTicks) {
+        return encoderTicks * (2 * Math.PI /
+                Constants.Turret.TICKS_PER_CIRCLE);
+    }
 
     public boolean IsSouthClose(
             Pose robotPose,
@@ -119,7 +126,6 @@ public class TurretController {
                 Math.cos(target - current)
         );
     }
-
 
     public double NormaliseAngle(double angle) {
 

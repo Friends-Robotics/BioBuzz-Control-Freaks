@@ -64,7 +64,7 @@ public final class Constants {
 
         public static final double MAX_POWER = 0.5;
 
-        public static final double TICKS_PER_CIRCLE = 0; //Something
+        public static final double TICKS_PER_CIRCLE = 8192 * 2;
 
 
     }
