@@ -13,6 +13,7 @@ public class TurretSubsystem implements Subsystem {
     private final CRServo turretServo2;
     private final DcMotorEx encoder;
     private final DigitalChannel homeSensor; //REV Touch Sensor in config
+    private boolean homingSucceeded = false;
 
     enum TurretState{
         Homing,
@@ -46,6 +47,12 @@ public class TurretSubsystem implements Subsystem {
 
     public double GetPos() { return encoder.getCurrentPosition(); }
     public double GetPower() { return turretServo1.getPower(); }
+    public void SetHominngSuccess()
+    {
+        homingSucceeded = true;
+    }
+
+
 
     public boolean IsAtHome() {
         return !homeSensor.getState();
