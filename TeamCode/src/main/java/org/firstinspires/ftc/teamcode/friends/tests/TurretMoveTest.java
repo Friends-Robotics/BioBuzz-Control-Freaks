@@ -31,9 +31,4 @@ public class TurretMoveTest extends OpMode {
 
         telemetry.update();
     }
-
-    @Override
-    public void stop() {
-        turret.SetPower(0);
-    }
 }

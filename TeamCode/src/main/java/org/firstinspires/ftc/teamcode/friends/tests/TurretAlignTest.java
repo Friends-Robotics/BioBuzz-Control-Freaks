@@ -41,7 +41,7 @@ public class TurretAlignTest extends OpMode {
         }
 
         if (gamepad1.b) {
-            turret.SetPower(0);
+            turret.Stop();
             return;
         }
 

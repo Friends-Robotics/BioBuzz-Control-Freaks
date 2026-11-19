@@ -51,13 +51,17 @@ public class TurretController {
                 currentAngle
         );
 
-        output = pidf.calculate(error, 0);
+        output = Calculate(error);
 
         return output;
     }
 
     public double Calculate(double error) {
         return pidf.calculate(error, 0);
+    }
+
+    public void Reset() {
+        pidf.reset();
     }
 
     public double GetTurretAngle(double encoderTicks) {
