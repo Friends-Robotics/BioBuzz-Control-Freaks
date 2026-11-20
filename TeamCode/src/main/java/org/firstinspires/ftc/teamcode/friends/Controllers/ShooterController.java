@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.friends.Controllers;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import Utils.Constants;
+import org.firstinspires.ftc.teamcode.friends.Constants;
 import Utils.LowPassFilter;
 
 public class ShooterController {

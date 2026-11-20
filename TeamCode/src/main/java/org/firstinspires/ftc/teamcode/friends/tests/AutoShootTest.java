@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Shooter.SpinU
 import org.firstinspires.ftc.teamcode.friends.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 
-import Utils.Constants;
+import org.firstinspires.ftc.teamcode.friends.Constants;
 import commands.base.Command;
 import commands.base.CommandScheduler;
 

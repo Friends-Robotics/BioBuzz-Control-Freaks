@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.friends.Controllers;
 
 import com.pedropathing.math.Pose;
 
-import Utils.Constants;
+import org.firstinspires.ftc.teamcode.friends.Constants;
 
 public class TurretController {
 

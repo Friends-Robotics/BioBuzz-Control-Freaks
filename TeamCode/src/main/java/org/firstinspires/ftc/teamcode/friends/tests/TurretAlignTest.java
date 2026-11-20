@@ -3,11 +3,12 @@ package org.firstinspires.ftc.teamcode.friends.tests;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.PIDF;
 import org.firstinspires.ftc.teamcode.friends.Controllers.TurretController;
 import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
 
-import Utils.Constants;
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 @TeleOp
 public class TurretAlignTest extends OpMode {
@@ -25,6 +26,13 @@ public class TurretAlignTest extends OpMode {
     {
         turret = new TurretSubsystem(hardwareMap);
         controller = new TurretController();
+
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+
+        telemetry = new MultipleTelemetry(
+                telemetry,
+                dashboard.getTelemetry()
+        );
     }
 
     @Override
@@ -66,6 +74,8 @@ public class TurretAlignTest extends OpMode {
         telemetry.addData("Output", output);
         telemetry.update();
     }
+
+    //http://192.168.43.1:8080/dash
 
 
 }

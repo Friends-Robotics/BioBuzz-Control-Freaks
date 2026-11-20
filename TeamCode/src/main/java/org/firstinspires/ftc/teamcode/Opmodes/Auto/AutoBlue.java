@@ -2,10 +2,7 @@ package org.firstinspires.ftc.teamcode.Opmodes.Auto;
 
 import static com.pedropathing.api.Paths.line;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -22,14 +19,11 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.pedroPathing.Paths.BluePaths;
 
 
-import Utils.Constants;
+import org.firstinspires.ftc.teamcode.friends.Constants;
 import commands.Groups.DeadlineCommandGroup;
 import commands.Groups.SequentialCommandGroup;
 
-import commands.UtilCommands.ConditionalCommand;
 import commands.UtilCommands.TimeoutCommand;
-import commands.UtilCommands.WaitCommand;
-import commands.UtilCommands.WaitUntilCommand;
 import commands.base.Command;
 import commands.base.CommandScheduler;
 
