@@ -31,9 +31,22 @@ public class PIDF extends PIDController {
         this.kG = kG;
     }
 
+    public void setGains(double kP, double kI, double kD,
+                         double kS, double kV, double kA, double kG)
+    {
+        this.kP = kP;
+        this.kI = kI;
+        this.kS = kS;
+
+        this.kD = kD;
+        this.kV = kV;
+        this.kA = kA;
+        this.kG = kG;
+    }
+
     @Override
-    public double calculate(double target, double state) {
-        return calculate(target, state, 0, 0);
+    public double calculate(double target, double error) {
+        return calculate(target, error, 0, 0);
     }
 
     public double calculate(

@@ -30,6 +30,9 @@ public class TurretController {
         );
     }
 
+
+
+
     // Main controller update
     public double Update(
             double encoderTicks,
@@ -51,18 +54,32 @@ public class TurretController {
                 currentAngle
         );
 
-        output = Calculate(error);
+        output = Calculate(currentAngle ,error);
 
         return output;
     }
 
-    public double Calculate(double error) {
-        return pidf.calculate(error, 0);
+    public double Calculate(double target, double error) {
+        return pidf.calculate(target, error);
     }
 
     public void Reset() {
         pidf.reset();
     }
+
+    public void SetGains()
+    {
+        pidf.setGains(
+                Constants.Turret.kP,
+                Constants.Turret.kI,
+                Constants.Turret.kD,
+                Constants.Turret.kS,
+                Constants.Turret.kV,
+                Constants.Turret.kA,
+                Constants.Turret.kG
+        );
+    }
+
 
     public double GetTurretAngle(double encoderTicks) {
         double angle = encoderTicks * (2 * Math.PI /

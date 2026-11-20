@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.friends.Controllers.TurretController;
-import org.firstinspires.ftc.teamcode.friends.subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.ConstantsForGameObjects;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
@@ -29,7 +28,7 @@ public class AutoTurretTest extends OpMode {
     public void loop()
     {
         follower.manual(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        double output = controller.Update(turret.GetPos(), follower.pose(),
+        double output = controller.Update(turret.GetTicks(), follower.pose(),
                 ConstantsForGameObjects.ObjectPos.SouthRedGoal,
                 ConstantsForGameObjects.ObjectPos.NorthRedGoal
         );

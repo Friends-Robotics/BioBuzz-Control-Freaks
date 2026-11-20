@@ -36,7 +36,7 @@ public class Tuning {
     } // While connected to the Robot Controller, open the following address in your browser: http://192.168.43.1:10158 Select Tests Procedure.
 
     //FSL28564 WiFi password for robot
-    //For year 14 WiFi is
+    //For year 14 WiFi is notdefault
 
 
 

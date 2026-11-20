@@ -46,9 +46,10 @@ public final class Constants {
     }
 
     // TURRET
+    @Config
     public static class Turret {
 
-        public static double kP = 0.0;
+        public static double kP = 0.3;
         public static double kI = 0.0;
         public static double kD = 0.0;
 
@@ -59,6 +60,6 @@ public final class Constants {
         public static double iLimit = 0;
 
         public static double MAX_POWER = 0.5;
-        public static double TICKS_PER_CIRCLE = 8192 * 2;
+        public static double TICKS_PER_CIRCLE = 8192;
     }
 }

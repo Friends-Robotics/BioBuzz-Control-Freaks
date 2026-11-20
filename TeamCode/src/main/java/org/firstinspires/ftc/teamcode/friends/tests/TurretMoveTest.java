@@ -26,7 +26,7 @@ public class TurretMoveTest extends OpMode {
     }
 
     public void Telemetry() {
-        telemetry.addData("Encoder Pos", turret.GetPos());
+        telemetry.addData("Encoder Pos", turret.GetTicks());
         telemetry.addData("Power", turret.GetPower());
 
         telemetry.update();

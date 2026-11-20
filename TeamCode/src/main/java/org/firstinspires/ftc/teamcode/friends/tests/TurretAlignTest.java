@@ -3,12 +3,12 @@ package org.firstinspires.ftc.teamcode.friends.tests;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.friends.Constants;
 import org.firstinspires.ftc.teamcode.friends.Controllers.TurretController;
 import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 @TeleOp
 public class TurretAlignTest extends OpMode {
@@ -38,6 +38,8 @@ public class TurretAlignTest extends OpMode {
     @Override
     public void loop()
     {
+        controller.SetGains();
+
         if (gamepad1.a && !lastA) {
             targetAngle += Math.toRadians(10);
             targetAngle = controller.NormaliseAngle(targetAngle);
@@ -56,22 +58,25 @@ public class TurretAlignTest extends OpMode {
         lastA = gamepad1.a;
         lastY = gamepad1.y;
 
-        double currentAngle = controller.GetTurretAngle(turret.GetPos());
+        double currentAngle = controller.GetTurretAngle(turret.GetTicks());
 
         error = controller.AngleDifference(targetAngle, currentAngle);
 
-        output = controller.Calculate(error);
+        output = controller.Calculate(currentAngle ,error);
         turret.SetPower(output);
         Tele();
     }
 
     public void Tele()
     {
-        telemetry.addData("Encoder Ticks", turret.GetPos());
-        telemetry.addData("Turret Angle", controller.GetTurretAngle(turret.GetPos()));
+        telemetry.addData("Encoder Ticks", turret.GetTicks());
+        telemetry.addData("Turret Angle", Math.toDegrees(controller.GetTurretAngle(turret.GetTicks())));
         telemetry.addData("Target Angle", Math.toDegrees(targetAngle));
         telemetry.addData("Error", Math.toDegrees(error));
         telemetry.addData("Output", output);
+
+        telemetry.addLine();
+        telemetry.addData("kP from constants", Constants.Turret.kP);
         telemetry.update();
     }
 

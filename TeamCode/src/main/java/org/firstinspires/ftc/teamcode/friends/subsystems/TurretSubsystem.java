@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.friends.subsystems;
 
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -45,7 +44,7 @@ public class TurretSubsystem implements Subsystem {
         SetPower(0);
     }
 
-    public double GetPos() { return encoder.getCurrentPosition(); }
+    public double GetTicks() { return encoder.getCurrentPosition(); }
     public double GetPower() { return turretServo1.getPower(); }
     public void SetHominngSuccess()
     {
