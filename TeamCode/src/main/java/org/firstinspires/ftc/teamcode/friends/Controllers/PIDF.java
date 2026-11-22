@@ -51,13 +51,13 @@ public class PIDF extends PIDController {
 
     public double calculate(
             double target,
-            double state,
+            double error,
             double targetVel,
             double targetAccel
     ) {
-        double pidOutput = super.calculate(target, state);
+        double pidOutput = super.calculate(target, error);
 
-        double staticFF = Math.signum(target - state) * kS;
+        double staticFF = Math.signum(target - error) * kS;
         double velocityFF = targetVel * kV;
         double accelerationFF = targetAccel * kA;
         double gravityFF = kG;
