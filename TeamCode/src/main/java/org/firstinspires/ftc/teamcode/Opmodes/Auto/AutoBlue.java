@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.friends.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.pedroPathing.Paths.BluePaths;
+import org.firstinspires.ftc.teamcode.pedroPathing.Paths.RedPaths;
 
 
 import org.firstinspires.ftc.teamcode.friends.Constants;
@@ -47,14 +48,14 @@ public class AutoBlue extends OpMode {
             new FollowPathCommand(follower, paths.startIntake(), drive),
             new TimeoutCommand(new IntakeCommand(intake, 1), 3),
             new DeadlineCommandGroup(
-                    new FollowPathCommand(follower, paths.intakeShoot(), drive),
+                    new FollowPathCommand(follower, paths.intaketoShoot(), drive),
                     new SpinUpShooterCommand(shooter, controller, Constants.Shooter.TARGET_RPM)
             ),
             new ShootCommand(shooter, controller, intake,Constants.Shooter.TARGET_RPM),
-            new FollowPathCommand(follower, paths.shootFlower(), drive),
+            new FollowPathCommand(follower, paths.shoottoFlower(), drive),
             new TimeoutCommand(new IntakeCommand(intake, 1), 3),
             new DeadlineCommandGroup(
-                    new FollowPathCommand(follower, paths.flowerShoot(), drive),
+                    new FollowPathCommand(follower, paths.flowertoShoot(), drive),
                     new SpinUpShooterCommand(shooter, controller, Constants.Shooter.TARGET_RPM)
             ),
             new ShootCommand(shooter, controller, intake,Constants.Shooter.TARGET_RPM)

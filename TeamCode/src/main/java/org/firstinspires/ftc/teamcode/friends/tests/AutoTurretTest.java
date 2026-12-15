@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.friends.tests;
 
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -27,12 +29,27 @@ public class AutoTurretTest extends OpMode {
     @Override
     public void loop()
     {
-        follower.manual(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         double output = controller.Update(turret.GetTicks(), follower.pose(),
                 ConstantsForGameObjects.ObjectPos.SouthRedGoal,
                 ConstantsForGameObjects.ObjectPos.NorthRedGoal
         );
         turret.SetPower(output);
+
+        DrivePowers powers = ManualDrive.fieldCentric(
+                -gamepad1.left_stick_y,
+                gamepad1.left_stick_x,
+                gamepad1.right_stick_x,
+                follower.pose().heading()
+        );
+        follower.manual(powers);
+        follower.update();
     }
+
+    //DrivePowers powers = ManualDrive.fieldCentric(
+    //        -gamepad1.left_stick_y,
+    //        gamepad1.left_stick_x,
+    //        gamepad1.right_stick_x,
+    //        follower.pose().heading()
+    //);
 
 }

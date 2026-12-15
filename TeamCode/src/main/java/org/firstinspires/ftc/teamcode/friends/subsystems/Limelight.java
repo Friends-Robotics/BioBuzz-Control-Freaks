@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.friends.subsystems;
 
+import com.qualcomm.hardware.limelightvision.LLFieldMap;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -31,5 +32,14 @@ public class Limelight implements Subsystem {
            ty = 0;
            ta = 0;
         }
+    }
+
+    public LLResult getResult()
+    {
+        return limelight.getLatestResult();
+    }
+    public boolean IsTipped()
+    {
+        return getResult() == null || !getResult().isValid();
     }
 }

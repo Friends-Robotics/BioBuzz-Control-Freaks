@@ -14,7 +14,7 @@ public class ShooterSubsystem implements Subsystem {
 
     private final double FEEDER_UP_POSITION = 0.45;
     private final double FEEDER_DOWN_POSITION = 0.0;
-
+    
     public ShooterSubsystem(com.qualcomm.robotcore.hardware.HardwareMap hardwareMap) {
         shooterMotor1 = hardwareMap.get(DcMotorEx.class, "Shooter1");
         shooterMotor2 = hardwareMap.get(DcMotorEx.class, "Shooter2");
@@ -52,4 +52,5 @@ public class ShooterSubsystem implements Subsystem {
         return shooterMotor1.getCurrent(currentUnit)
                 + shooterMotor2.getCurrent(currentUnit);
     }
+
 }

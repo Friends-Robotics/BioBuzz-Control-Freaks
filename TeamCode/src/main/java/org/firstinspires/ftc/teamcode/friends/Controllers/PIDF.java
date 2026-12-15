@@ -76,20 +76,4 @@ public class PIDF extends PIDController {
         this.minOutput = minOutput;
         this.maxOutput = maxOutput;
     }
-
-    public void setkS(double kS) {
-        this.kS = kS;
-    }
-
-    public void setkV(double kV) {
-        this.kV = kV;
-    }
-
-    public void setkA(double kA) {
-        this.kA = kA;
-    }
-
-    public void setkG(double kG) {
-        this.kG = kG;
-    }
 }
