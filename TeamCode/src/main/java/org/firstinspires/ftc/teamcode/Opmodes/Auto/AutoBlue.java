@@ -1,7 +1,4 @@
 package org.firstinspires.ftc.teamcode.Opmodes.Auto;
-
-import static com.pedropathing.api.Paths.line;
-
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -17,8 +14,6 @@ import org.firstinspires.ftc.teamcode.friends.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.pedroPathing.Paths.BluePaths;
-import org.firstinspires.ftc.teamcode.pedroPathing.Paths.RedPaths;
-
 
 import org.firstinspires.ftc.teamcode.friends.Constants;
 import commands.Groups.DeadlineCommandGroup;
@@ -91,4 +86,3 @@ public class AutoBlue extends OpMode {
     }
 
 }
-//noah is so cute i love him so much..
