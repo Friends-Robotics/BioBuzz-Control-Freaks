@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.friends.subsystems;
 
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,10 +8,10 @@ import commands.base.Subsystem;
 
 public class DriveSubsystem implements Subsystem{
 
-    private final DcMotorEx BRM;
-    private final DcMotorEx BLM;
-    private final DcMotorEx FRM;
-    private final DcMotorEx FLM;
+    private final DcMotorEx backRightMotor;
+    private final DcMotorEx backLeftMotor;
+    private final DcMotorEx frontRightMotor;
+    private final DcMotorEx frontLeftMotor;
 
     public static final double DEADBAND = 0.05;
     public static final double SPEED_MULTIPLIER = 0.8;
@@ -25,21 +24,21 @@ public class DriveSubsystem implements Subsystem{
     private double lastBR = 0;
 
     public DriveSubsystem(com.qualcomm.robotcore.hardware.HardwareMap hardwareMap) {
-        FRM = hardwareMap.get(DcMotorEx.class, "RFM");
-        FRM.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        FRM.setDirection(DcMotorSimple.Direction.FORWARD);
+        frontRightMotor = hardwareMap.get(DcMotorEx.class, "FRM");
+        frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        frontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        FLM = hardwareMap.get(DcMotorEx.class, "LFM");
-        FLM.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        FLM.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontLeftMotor = hardwareMap.get(DcMotorEx.class, "FLM");
+        frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        frontLeftMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
-        BRM = hardwareMap.get(DcMotorEx.class, "RBM");
-        BRM.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        BRM.setDirection(DcMotorSimple.Direction.FORWARD);
+        backRightMotor = hardwareMap.get(DcMotorEx.class, "BRM");
+        backRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        BLM = hardwareMap.get(DcMotorEx.class, "LBM");
-        BLM.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        BLM.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeftMotor = hardwareMap.get(DcMotorEx.class, "BLM");
+        backLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backLeftMotor.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     public void drive(double drive, double strafe, double rotate)
@@ -67,29 +66,10 @@ public class DriveSubsystem implements Subsystem{
         lastFR = ramp(lastFR, targetFR * SPEED_MULTIPLIER);
         lastBR = ramp(lastBR, targetBR * SPEED_MULTIPLIER);
 
-        FRM.setPower(lastFL);
-        BLM.setPower(lastBL);
-        FRM.setPower(lastFR);
-        BRM.setPower(lastBR);
-    }
-
-    //This a test to see if we can use the pedrodrive making odometry within tele easier
-    public void FollowerDrive(Follower follower, double drive, double strafe, double turn)
-    {
-        follower.manual(drive,strafe,turn);
-    }
-
-
-    public void stop() {
-        FLM.setPower(0);
-        BLM.setPower(0);
-        FRM.setPower(0);
-        BRM.setPower(0);
-
-        lastFL = 0;
-        lastBL = 0;
-        lastFR = 0;
-        lastBR = 0;
+        frontLeftMotor.setPower(lastFL);
+        backLeftMotor.setPower(lastBL);
+        frontRightMotor.setPower(lastFR);
+        backRightMotor.setPower(lastBR);
     }
 
     private double ramp(double current, double target) {

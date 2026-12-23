@@ -1,19 +1,17 @@
 package org.firstinspires.ftc.teamcode.friends.tests;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-@Disabled
 @TeleOp(name = "Motor Test", group = "Test")
-public class  MotorTest extends LinearOpMode {
+public class MotorTest extends LinearOpMode {
     private static float power = 0.0f;
 
     @Override
     public void runOpMode() throws InterruptedException {
-        DcMotor motor = hardwareMap.dcMotor.get("Motor");
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, "SRM");
 
         waitForStart();
 

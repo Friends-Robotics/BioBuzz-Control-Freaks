@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Opmodes.Auto;
+package org.firstinspires.ftc.teamcode.friends._opmodes.auto;
 
 import static com.pedropathing.api.Paths.line;
 
@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.ShooterController;
+import org.firstinspires.ftc.teamcode.friends.controllers.ShooterController;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.FollowPathCommand;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Intake.IntakeCommand;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Shooter.ShootCommand;
@@ -17,7 +17,6 @@ import org.firstinspires.ftc.teamcode.friends.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.pedroPathing.Paths.BluePaths;
-import org.firstinspires.ftc.teamcode.pedroPathing.Paths.RedPaths;
 
 
 import org.firstinspires.ftc.teamcode.friends.Constants;
