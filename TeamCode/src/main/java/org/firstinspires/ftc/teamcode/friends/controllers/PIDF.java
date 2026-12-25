@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.friends.controllers;
 
 import com.pedropathing.controllers.PIDController;
@@ -31,32 +32,34 @@ public class PIDF extends PIDController {
         this.kG = kG;
     }
 
-    public void setGains(double kP, double kI, double kD,
-                         double kS, double kV, double kA, double kG)
-    {
+    public void setGains(
+            double kP, double kI, double kD,
+            double kS, double kV, double kA, double kG
+    ) {
         this.kP = kP;
         this.kI = kI;
-        this.kS = kS;
-
         this.kD = kD;
+
+        this.kS = kS;
         this.kV = kV;
         this.kA = kA;
         this.kG = kG;
     }
 
     @Override
-    public double calculate(double target, double error) {
-        return calculate(target, error, 0, 0);
+    public double calculate(double target, double current) {
+        return calculate(target, current, 0, 0);
     }
+
     public double calculate(
             double target,
-            double error,
+            double current,
             double targetVel,
             double targetAccel
     ) {
-        double pidOutput = super.calculate(target, error);
+        double pidOutput = super.calculate(target, current);
 
-        double staticFF = Math.signum(target - error) * kS;
+        double staticFF = Math.signum(targetVel) * kS;
         double velocityFF = targetVel * kV;
         double accelerationFF = targetAccel * kA;
         double gravityFF = kG;
