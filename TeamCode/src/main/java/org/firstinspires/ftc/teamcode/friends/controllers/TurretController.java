@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode.friends.Controllers;
+package org.firstinspires.ftc.teamcode.friends.controllers;
 
 import com.pedropathing.math.Pose;
 

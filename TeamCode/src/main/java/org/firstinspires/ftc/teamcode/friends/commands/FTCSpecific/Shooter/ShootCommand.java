@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Shooter;
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.ShooterController;
+import org.firstinspires.ftc.teamcode.friends.controllers.ShooterController;
 import org.firstinspires.ftc.teamcode.friends.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 
@@ -52,7 +52,7 @@ public class ShootCommand implements Command {
     @Override
     public void execute() {
 
-        intake.updateBallCount();
+        // intake.updateBallCount();
         SetRPM();
 
         switch(currentState) {
@@ -67,13 +67,13 @@ public class ShootCommand implements Command {
 
             case SHOOTING:
 
-                shooter.feed();
+                // shooter.feed();
 
-                if (intake.ballJustLeft()) {
-                    intake.removeBall();
-                    ballsShot++;
-                    ballsSinceRecovery++;
-                }
+                // if (intake.ballJustLeft()) {
+                //     intake.removeBall();
+                //     ballsShot++;
+                //     ballsSinceRecovery++;
+                // }
 
                 if (ballsShot >= Constants.Intake.MaxBalls) {
                     currentState = ShootState.FINISHED;
@@ -86,7 +86,7 @@ public class ShootCommand implements Command {
 
             case RECOVERING:
 
-                shooter.stopFeed();
+                // shooter.stopFeed();
 
                 if(controller.isReady() )
                 {
@@ -106,7 +106,7 @@ public class ShootCommand implements Command {
     public boolean isFinished() {return isFinished;}
     @Override
     public void end(boolean interrupted) {
-        shooter.stopFeed();
+        // shooter.stopFeed();
         controller.reset();
     }
 
@@ -119,7 +119,7 @@ public class ShootCommand implements Command {
     {
         power = controller.update(targetRPM, controller.getRPM());
 
-        shooter.setPower(power);
+        // shooter.setPower(power);
     }
 
 

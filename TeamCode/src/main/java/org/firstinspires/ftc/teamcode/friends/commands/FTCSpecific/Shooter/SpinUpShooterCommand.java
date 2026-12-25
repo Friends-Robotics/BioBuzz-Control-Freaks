@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Shooter;
 
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.ShooterController;
+import org.firstinspires.ftc.teamcode.friends.controllers.ShooterController;
 import org.firstinspires.ftc.teamcode.friends.subsystems.ShooterSubsystem;
 
 import java.util.Set;
@@ -32,12 +32,12 @@ public class SpinUpShooterCommand implements Command {
 
     @Override
     public void execute() {
-        double power = controller.update(
-                targetRPM,
-                shooter.getRPM()
-        );
+        // double power = controller.update(
+        //         targetRPM,
+        //         // shooter.getRPM()
+        // );
 
-        shooter.setPower(power);
+        // shooter.setPower(power);
     }
 
     @Override
@@ -48,7 +48,7 @@ public class SpinUpShooterCommand implements Command {
     @Override
     public void end(boolean interrupted) {
         if (interrupted) {
-            shooter.setPower(0);
+            // shooter.setPower(0);
         }
     }
 

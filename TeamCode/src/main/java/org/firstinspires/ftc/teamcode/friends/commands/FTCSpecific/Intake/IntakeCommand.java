@@ -26,7 +26,7 @@ public class IntakeCommand implements Command {
     @Override
     public void initialize() {}
     @Override
-    public void execute() {intake.intake(power);}
+    public void execute() {intake.intake();}
     @Override
     public boolean isFinished() {return false;}
     @Override

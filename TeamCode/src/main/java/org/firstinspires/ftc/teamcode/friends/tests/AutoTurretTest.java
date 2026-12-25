@@ -6,7 +6,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.TurretController;
+import org.firstinspires.ftc.teamcode.friends.controllers.TurretController;
 import org.firstinspires.ftc.teamcode.friends.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.ConstantsForGameObjects;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
