@@ -1,10 +1,11 @@
-package org.firstinspires.ftc.teamcode.Opmodes.Auto;
+package org.firstinspires.ftc.teamcode.friends._opmodes.auto;
+
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.friends.Controllers.ShooterController;
+import org.firstinspires.ftc.teamcode.friends.controllers.ShooterController;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.FollowPathCommand;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Intake.IntakeCommand;
 import org.firstinspires.ftc.teamcode.friends.commands.FTCSpecific.Shooter.ShootCommand;

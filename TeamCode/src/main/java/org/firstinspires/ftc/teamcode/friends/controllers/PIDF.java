@@ -48,7 +48,6 @@ public class PIDF extends PIDController {
     public double calculate(double target, double error) {
         return calculate(target, error, 0, 0);
     }
-
     public double calculate(
             double target,
             double error,
